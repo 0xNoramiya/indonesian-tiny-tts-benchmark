@@ -1,8 +1,10 @@
 # Indonesian Tiny TTS Benchmark
 
-Lima mesin suara Indonesia berukuran kecil, dengan kalimat, penilai, dan laptop yang sama.
+[Read this in English](README.en.md)
 
-Yang membuat pengujian ini adalah pembuat tiny-voca-id, salah satu mesin yang diuji. Karena itu kalimat, versi, skrip, dan nilai mentahnya disimpan di sini, supaya hasilnya bisa diulang dan dibantah.
+Mesin suara Indonesia berukuran kecil, diuji dengan kalimat, penilai, dan laptop yang sama.
+
+Yang membuat pengujian ini adalah pembuat [tiny-voca-id](https://github.com/0xNoramiya/tiny-voca-id), salah satu mesin yang diuji. Karena itu kalimat, versi, skrip, dan nilai mentahnya disimpan di sini, supaya hasilnya bisa diulang dan dibantah.
 
 ## Hasil
 
@@ -35,13 +37,13 @@ Nilai huruf dan selang lengkapnya dicetak oleh `table.py`. Nina ditambahkan kare
 
 - **Penilaian manusia (MOS) belum ada.** UTMOS adalah tebakan mesin yang dilatih dengan bahasa lain. Rekaman orang asli di FLEURS pun hanya mendapat 1,85 dan 2,00, karena direkam dengan alat seadanya. Jadi UTMOS tidak bisa menggantikan telinga.
 - **Kata salah** adalah kata yang didengar lain oleh Whisper large-v3. Kalimat sulit berisi angka, singkatan, dan istilah Inggris. Data latih tiny-voca-id disaring dengan Whisper, sehingga ia mungkin sedikit diuntungkan di sini.
-- **Beda fonem** membandingkan bunyi yang dikenali wav2vec2 dengan dua orang yang membaca kalimat yang sama. Dua orang itu sendiri berbeda 38%, maka angka di sekitar 35 sampai 39% tidak bisa diurutkan. Hanya MCU dan Tutur yang jelas lebih jauh.
+- **Beda fonem** membandingkan bunyi yang dikenali wav2vec2 dengan dua orang yang membaca kalimat yang sama. Dua orang itu sendiri berbeda sekitar 38%, maka angka di sekitar 35 sampai 39% tidak bisa diurutkan. Hanya MCU dan Tutur yang jelas lebih jauh.
 - **UTMOS tiny-voca-id** adalah rata-rata empat suara. Pada versi standar: perempuan 3,51, laki-laki 3,16, anak laki-laki 2,87, anak perempuan 2,25. Pada versi ringan, suara laki-laki turun ke 2,24.
 - **Memori** termasuk Python dan pustakanya.
 
 ## Catatan tiap mesin
 
-- **Tutur** dijalankan sesuai petunjuknya. Hasilnya cocok dengan contoh suara di halaman modelnya, dan contoh itu pun mendapat nilai yang sama rendah dari kedua penilai.
+- **Tutur** dijalankan sesuai petunjuknya. Hasilnya cocok dengan dua dari tiga contoh suara di halaman modelnya, selain volumenya. Tiga contoh itu sendiri mendapat UTMOS 1,26 sampai 1,30, dan Whisper salah mendengar 58 sampai 92% katanya.
 - **ArboTTS MCU** dibuat untuk mikrokontroler, bukan laptop. Program yang disertakan meminta berkas yang tidak diterbitkan, jadi bobotnya dijalankan dengan kode C sanoTTS. Program aslinya punya saringan dengung yang tidak ada di kode itu, sehingga nilai suaranya bisa lebih baik daripada di sini. Model ini juga menolak tanda kutip ganda, maka tanda itu dihapus dari tiga kalimat.
 - **ArboTTS Nina** mendapat UTMOS 3,648 pada 120 kalimat ArboTTS. Angka yang mereka terbitkan sendiri 3,652.
 - **Piper dan ArboTTS** juga memerlukan espeak-ng, yang tidak dihitung dalam ukuran.
@@ -63,7 +65,7 @@ Untuk kecepatan, tutup program lain, lalu jalankan `speak.py` dengan `--threads 
 
 ## Sumber dan lisensi
 
-Kode di sini Apache-2.0, kecuali `mcu/main.c` yang GPL-3.0 karena mengikuti kode sanoTTS. Rekaman suara tidak disertakan.
+Kode di sini Apache-2.0, kecuali `mcu/main.c` yang GPL-3.0 karena mengikuti kode sanoTTS. Lisensi kalimatnya ada di [NOTICE](NOTICE). Rekaman suara tidak disertakan.
 
 - 120 kalimat dan penghitung kata dari [ARBO-TTS-Bench-ID](https://github.com/ARBO-TEAM/arbo-tts-bench-id) (MIT)
 - 100 kalimat dan rekaman manusia dari [FLEURS](https://huggingface.co/datasets/google/fleurs) (CC BY 4.0)

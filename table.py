@@ -57,15 +57,20 @@ def main():
     voice_of = {k: VOICES[i % 4] for i, k in enumerate(sentences)}
     heard, natural, phonemes, voices = map(scores, ("text", "naturalness", "phonemes", "voice"))
 
-    body = []
+    body, wrong = [], {}
     for s in SYSTEMS:
         text = {k: metrics.score_text(sentences[k]["text"], v, sentences[k].get("hint")) for k, v in heard[s].items()}
+        wrong[s] = {k: 100 * t.wer_best for k, t in text.items()}
         cells = [interval([100 * getattr(t, m) for k, t in text.items() if sentences[k]["set"] == part])
                  for part in ("arbo", "fleurs") for m in ("wer_best", "cer_best")]
         humans = [h for h in ("human-1", "human-2") if h != s]
         unlike = [100 * np.mean([difference(v, phonemes[h][k]) for h in humans]) for k, v in phonemes[s].items() if k in phonemes["human-1"]]
         body.append([s, *cells, interval(list(natural[s].values()), 2), interval(unlike)])
     table(["system", "WER % arbo", "CER % arbo", "WER % fleurs", "CER % fleurs", "UTMOS", "phonemes unlike human %"], body)
+
+    body = [[s, *(interval([v - wrong[SYSTEMS[0]][k] for k, v in wrong[s].items() if sentences[k]["set"] == part]) for part in ("arbo", "fleurs"))]
+            for s in SYSTEMS[1:7]]
+    table(["WER points above tiny-voca-id, same sentences", "arbo", "fleurs"], body)
 
     body = []
     for s in SYSTEMS[:2]:
