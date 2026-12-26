@@ -12,7 +12,7 @@ Diukur 26 Desember 2026. Angka dalam kurung siku adalah selang kepercayaan 95%.
 
 | Mesin | Ukuran | Kata salah, kalimat sulit | Kata salah, kalimat berita | UTMOS | Beda fonem dari manusia | Suara |
 |---|---|---|---|---|---|---|
-| tiny-voca-id | 14,6 MB | 5,2% [3,7; 6,8] | 2,3% [1,4; 3,2] | 2,95 | 36% | 4 |
+| tiny-voca-id | 7,1 MB | 5,0% [3,6; 6,5] | 2,4% [1,5; 3,4] | 2,95 | 36% | 4 |
 | tiny-voca-id ringan | 9,8 MB | 5,1% [3,6; 6,7] | 2,3% [1,4; 3,4] | 2,79 | 35% | 4 |
 | Tutur | 8,0 MB | 94% [90; 101] | 88% [86; 90] | 1,26 | 65% | 1 |
 | Piper `news_tts` | 63,2 MB | 8,7% [6,7; 10,9] | 3,3% [2,2; 4,6] | 2,57 | 36% | 1 |
@@ -23,7 +23,7 @@ Diukur 26 Desember 2026. Angka dalam kurung siku adalah selang kepercayaan 95%.
 
 | Mesin | Kecepatan, 1 utas | Kecepatan, 4 utas | Memori puncak |
 |---|---|---|---|
-| tiny-voca-id | 17 kali waktu nyata | 32 kali | 171 MB |
+| tiny-voca-id | 17 kali waktu nyata | 33 kali | 174 MB |
 | tiny-voca-id ringan | 33 kali | 60 kali | 142 MB |
 | Tutur | 39 kali | 50 kali | 86 MB |
 | Piper `news_tts` | 8 kali | 18 kali | 558 MB |
@@ -38,11 +38,12 @@ Nilai huruf dan selang lengkapnya dicetak oleh `table.py`. Nina ditambahkan kare
 - **Penilaian manusia (MOS) belum ada.** UTMOS adalah tebakan mesin yang dilatih dengan bahasa lain. Rekaman orang asli di FLEURS pun hanya mendapat 1,85 dan 2,00, karena direkam dengan alat seadanya. Jadi UTMOS tidak bisa menggantikan telinga.
 - **Kata salah** adalah kata yang didengar lain oleh Whisper large-v3. Kalimat sulit berisi angka, singkatan, dan istilah Inggris. Data latih tiny-voca-id disaring dengan Whisper, sehingga ia mungkin sedikit diuntungkan di sini.
 - **Beda fonem** membandingkan bunyi yang dikenali wav2vec2 dengan dua orang yang membaca kalimat yang sama. Dua orang itu sendiri berbeda sekitar 38%, maka angka di sekitar 35 sampai 39% tidak bisa diurutkan. Hanya MCU dan Tutur yang jelas lebih jauh.
-- **UTMOS tiny-voca-id** adalah rata-rata empat suara. Pada versi standar: perempuan 3,51, laki-laki 3,16, anak laki-laki 2,87, anak perempuan 2,25. Pada versi ringan, suara laki-laki turun ke 2,24.
+- **UTMOS tiny-voca-id** adalah rata-rata empat suara. Pada versi standar: perempuan 3,52, laki-laki 3,17, anak laki-laki 2,86, anak perempuan 2,25. Pada versi ringan, suara laki-laki turun ke 2,24.
 - **Memori** termasuk Python dan pustakanya.
 
 ## Catatan tiap mesin
 
+- **tiny-voca-id** diuji dengan berkas 7,1 MB. Berkas sebelumnya (14,6 MB) mendapat 5,2% dan 2,3% kata salah, dengan UTMOS yang sama.
 - **Tutur** dijalankan sesuai petunjuknya. Hasilnya cocok dengan dua dari tiga contoh suara di halaman modelnya, selain volumenya. Tiga contoh itu sendiri mendapat UTMOS 1,26 sampai 1,30, dan Whisper salah mendengar 58 sampai 92% katanya.
 - **ArboTTS MCU** dibuat untuk mikrokontroler, bukan laptop. Program yang disertakan meminta berkas yang tidak diterbitkan, jadi bobotnya dijalankan dengan kode C sanoTTS. Program aslinya punya saringan dengung yang tidak ada di kode itu, sehingga nilai suaranya bisa lebih baik daripada di sini. Model ini juga menolak tanda kutip ganda, maka tanda itu dihapus dari tiga kalimat.
 - **ArboTTS Nina** mendapat UTMOS 3,648 pada 120 kalimat ArboTTS. Angka yang mereka terbitkan sendiri 3,652.

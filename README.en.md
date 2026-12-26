@@ -12,7 +12,7 @@ Measured on 26 December 2026. Brackets hold the 95% confidence interval.
 
 | Engine | Size | Words wrong, difficult | Words wrong, news | UTMOS | Phonemes unlike human | Voices |
 |---|---|---|---|---|---|---|
-| tiny-voca-id | 14.6 MB | 5.2% [3.7, 6.8] | 2.3% [1.4, 3.2] | 2.95 | 36% | 4 |
+| tiny-voca-id | 7.1 MB | 5.0% [3.6, 6.5] | 2.4% [1.5, 3.4] | 2.95 | 36% | 4 |
 | tiny-voca-id light | 9.8 MB | 5.1% [3.6, 6.7] | 2.3% [1.4, 3.4] | 2.79 | 35% | 4 |
 | Tutur | 8.0 MB | 94% [90, 101] | 88% [86, 90] | 1.26 | 65% | 1 |
 | Piper `news_tts` | 63.2 MB | 8.7% [6.7, 10.9] | 3.3% [2.2, 4.6] | 2.57 | 36% | 1 |
@@ -23,7 +23,7 @@ Measured on 26 December 2026. Brackets hold the 95% confidence interval.
 
 | Engine | Speed, 1 thread | Speed, 4 threads | Peak memory |
 |---|---|---|---|
-| tiny-voca-id | 17 times real time | 32 times | 171 MB |
+| tiny-voca-id | 17 times real time | 33 times | 174 MB |
 | tiny-voca-id light | 33 times | 60 times | 142 MB |
 | Tutur | 39 times | 50 times | 86 MB |
 | Piper `news_tts` | 8 times | 18 times | 558 MB |
@@ -38,11 +38,12 @@ Measured on 26 December 2026. Brackets hold the 95% confidence interval.
 - **There are no ratings by people (MOS) yet.** UTMOS is a machine's guess, trained on other languages. Even the real people in FLEURS get only 1.85 and 2.00, because they recorded with whatever equipment they had. UTMOS cannot replace ears.
 - **Words wrong** are words that Whisper large-v3 heard differently. The difficult sentences hold numbers, abbreviations and English terms. The training data of tiny-voca-id was filtered with Whisper, so it may have a slight advantage here.
 - **Phonemes unlike human** compares the sounds that wav2vec2 recognises with two people reading the same sentence. Those two differ from each other by about 38%, so values from 35 to 39% cannot be ranked. Only MCU and Tutur are clearly further away.
-- **UTMOS of tiny-voca-id** is the mean of four voices. In the standard version: woman 3.51, man 3.16, boy 2.87, girl 2.25. In the light version the man's voice drops to 2.24.
+- **UTMOS of tiny-voca-id** is the mean of four voices. In the standard version: woman 3.52, man 3.17, boy 2.86, girl 2.25. In the light version the man's voice drops to 2.24.
 - **Memory** includes Python and its libraries.
 
 ## Notes on the engines
 
+- **tiny-voca-id** was tested with the 7.1 MB file. The earlier file (14.6 MB) got 5.2% and 2.3% of words wrong, with the same UTMOS.
 - **Tutur** was run as its instructions say. Apart from the volume, the output matches two of the three samples on its model page. Those three samples themselves get a UTMOS of 1.26 to 1.30, and Whisper mishears 58 to 92% of their words.
 - **ArboTTS MCU** is made for microcontrollers, not laptops. The program that comes with it asks for files that were not published, so its weights ran on the C code of sanoTTS. The original program has a hum filter that this code lacks, so the real voice may score better than it does here. The model also refuses the double quote character, which was removed from three sentences.
 - **ArboTTS Nina** gets a UTMOS of 3.648 on the 120 ArboTTS sentences. Their own published figure is 3.652.

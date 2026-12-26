@@ -1,10 +1,10 @@
-{"system": "tiny-voca-id", "threads": 1, "times_real_time": 17.5, "peak_mb": 171, "sentences": 55}
+{"system": "tiny-voca-id", "threads": 1, "times_real_time": 17.5, "peak_mb": 174, "sentences": 55}
 {"system": "tiny-voca-id-light", "threads": 1, "times_real_time": 33.4, "peak_mb": 142, "sentences": 55}
 {"system": "tutur", "threads": 1, "times_real_time": 39.4, "peak_mb": 86, "sentences": 55}
 {"system": "arbotts-nano", "threads": 1, "times_real_time": 7.5, "peak_mb": 297, "sentences": 55}
 {"system": "arbotts-nina", "threads": 1, "times_real_time": 7.8, "peak_mb": 502, "sentences": 55}
 {"system": "piper", "threads": 1, "times_real_time": 7.7, "peak_mb": 558, "sentences": 55}
-{"system": "tiny-voca-id", "threads": 4, "times_real_time": 31.7, "peak_mb": 172, "sentences": 55}
+{"system": "tiny-voca-id", "threads": 4, "times_real_time": 32.9, "peak_mb": 173, "sentences": 55}
 {"system": "tiny-voca-id-light", "threads": 4, "times_real_time": 59.9, "peak_mb": 143, "sentences": 55}
 {"system": "tutur", "threads": 4, "times_real_time": 49.8, "peak_mb": 87, "sentences": 55}
 {"system": "arbotts-nano", "threads": 4, "times_real_time": 13.2, "peak_mb": 296, "sentences": 55}
