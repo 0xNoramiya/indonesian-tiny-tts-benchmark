@@ -1,0 +1,5 @@
+engines/
+env/
+audio/
+fleurs/
+__pycache__/
