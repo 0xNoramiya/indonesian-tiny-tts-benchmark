@@ -6,10 +6,10 @@ HF=https://huggingface.co
 clone() { [ -d "$3/.git" ] || git clone -q "https://github.com/$1" "$3"; git -C "$3" checkout -q "$2"; }
 get() { [ -s "$2" ] || curl -fsSL -o "$2" "$1"; echo "$3  $2" | sha256sum -c --quiet; }
 
-M=$HF/kudaliar/tiny-voca-id/resolve/6cf1069244fd97dd78e4e69f6b0991835248dd9c
+M=$HF/kudaliar/tiny-voca-id/resolve/1e22763865674bda5b87664d4ee5357e32031821
 get $M/model-q4.onnx engines/tiny-voca-id/standard/model-q4.onnx 0adc18ea140282ee4490c6a19ed5c5e56ccad48ada4654ce633802e7b66a8a23
 get $M/model.json engines/tiny-voca-id/standard/model.json dba087c59af54a86bf5aed0a93ed611e0570743c9db604cb44b3ee7de9437b11
-get $M/bawaan/model-fp16.onnx engines/tiny-voca-id/light/model-fp16.onnx 4613d63a4490e6319c980208db4af69639eb49dffe829f01472978c99dee2e31
+get $M/bawaan/model-q4.onnx engines/tiny-voca-id/light/model-q4.onnx d187a7477a3ec46515ec22ec0f63df1de2227b2e3331415cd68dd250d0706783
 get $M/bawaan/model.json engines/tiny-voca-id/light/model.json deb1debd62604d948a9a31b3a51b8da79acbde40e070b7c69fc89ab22fb1e5f7
 
 M=$HF/sansaks/tutur/resolve/402f9492bf40adb65d2a49ef65b4a932592421ec
@@ -30,7 +30,7 @@ clone ARBO-TEAM/arbo-tts-bench-id 85a635a0fcdab8a652d158b88cb77de592017af9 engin
 
 venv() { [ -d "env/$1" ] || uv venv -q --python 3.12 "env/$1"; uv pip install -q --python "env/$1/bin/python" "${@:2}"; }
 venv tutur numpy==2.5.5
-venv tiny-voca-id numpy==2.5.5 onnxruntime==1.32.0 "git+https://github.com/0xNoramiya/tiny-voca-id@8e80589ecd08841ac30496138a31cb2dc693c9e8"
+venv tiny-voca-id numpy==2.5.5 onnxruntime==1.32.0 "git+https://github.com/0xNoramiya/tiny-voca-id@ead229dfe6c5afd48a6ac93946af945c4b34f61e"
 venv piper numpy==2.5.5 onnxruntime==1.32.0 piper-tts==1.9.2
 venv arbotts numpy==2.3.5 onnxruntime==1.32.0 phonemizer==3.6.0 espeakng-loader==0.2.4 huggingface-hub==2.8.0 \
   librosa==1.0.1 scipy==1.18.1 soundfile==0.14.0 pyyaml==6.0.5 edge-tts==7.4.3
